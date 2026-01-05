@@ -2,16 +2,17 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)  // ← ADD THIS LINE
 }
 
 android {
     namespace = "com.andila98.cvsfilterapplication"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.andila98.cvsfilterapplication"
         minSdk = 30
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
@@ -31,11 +32,15 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = "11"
-    }
+
     buildFeatures {
         compose = true
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.fromTarget("11"))
     }
 }
 
@@ -52,19 +57,27 @@ dependencies {
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
+    implementation(libs.androidx.material.icons.extended)
 
-    // Dependency Injection
+    // Dependency Injection - Koin
     implementation(libs.bundles.koin)
 
-    // Local Unit Testing
-    testImplementation(libs.bundles.unit.testing)
-    testImplementation(libs.androidx.room.testing)
+    // ============ ROOM DATABASE ============
+    implementation(libs.bundles.room)  // ← ADD THIS (uses the new bundle)
+    ksp(libs.androidx.room.compiler)   // ← ADD THIS - CRITICAL FOR CODE GENERATION
 
-    // Instrumented / UI Testing
+    // ============ COROUTINES ============
+    implementation(libs.bundles.coroutines)  // ← ADD THIS (uses the new bundle)
+
+
+    // ============ LOCAL UNIT TESTING ============
+    testImplementation(libs.bundles.unit.testing)
+
+    // ============ INSTRUMENTED / UI TESTING ============
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.bundles.ui.testing)
 
-    // Debugging Tools
+    // ============ DEBUGGING TOOLS ============
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
 

@@ -2,11 +2,11 @@ package com.andila98.cvsfilterapplication.di
 
 import android.content.Context
 import androidx.room.Room
-import com.andila98.csvfilterapplication.data.local.AppDatabase
-import com.andila98.csvfilterapplication.data.local.UserDao
-import com.andila98.csvfilterapplication.data.repository.UserRepository
-import com.andila98.csvfilterapplication.data.repository.IUserRepository
-import com.andila98.csvfilterapplication.ui.viewmodel.UserListViewModel
+import com.andila98.cvsfilterapplication.data.local.AppDatabase
+import com.andila98.cvsfilterapplication.data.local.UserDao
+import com.andila98.cvsfilterapplication.data.repository.UserRepository
+import com.andila98.cvsfilterapplication.data.repository.IUserRepository
+import com.andila98.cvsfilterapplication.ui.viewmodel.UserListViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module

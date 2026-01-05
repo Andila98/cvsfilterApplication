@@ -21,5 +21,11 @@ data class UserEntity(
     val contacts: String = "",
     val connections: String = "",
     val canWritePrivateMessage: Int = 0,
-    val canPost: Int = 0
+    val canPost: Int = 0,
+    val mobilePhone: String = "",
+    val homePhone: String = "",
+    val canAccessClosed: Int = 0,
+    val isClosed: Int = 0,
+    val relation: String = "",
+    val interests: String = ""
 )

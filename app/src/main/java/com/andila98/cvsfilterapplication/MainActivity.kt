@@ -1,41 +1,63 @@
 package com.andila98.cvsfilterapplication
 
+import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.andila98.cvsfilterapplication.ui.theme.CvsfilterApplicationTheme
+import com.andila98.cvsfilterapplication.ui.theme.CSVFilterTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import com.andila98.csvfilterapplication.ui.screens.UserListScreen
-import com.andila98.csvfilterapplication.ui.theme.CSVFilterTheme
-import com.andila98.csvfilterapplication.ui.viewmodel.UserListViewModel
+import com.andila98.cvsfilterapplication.ui.screens.UserListScreen
+import com.andila98.cvsfilterapplication.ui.viewmodel.UserListViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import androidx.activity.result.contract.ActivityResultContracts
+import java.nio.charset.Charset
+import java.nio.charset.StandardCharsets
+
 
 class MainActivity : ComponentActivity() {
 
     private val viewModel: UserListViewModel by viewModel()
 
+    // Activity result contract for CSV file picking - WITH UTF-8 ENCODING
     private val csvFilePicker = registerForActivityResult(
-        ActivityResultContracts.GetContent()
+        ActivityResultContracts.OpenDocument()
     ) { uri ->
         uri?.let {
-            contentResolver.openInputStream(it)?.bufferedReader().use { reader ->
-                val csvContent = reader?.readText() ?: ""
-                viewModel.uploadCsv(csvContent)
+            contentResolver.takePersistableUriPermission(
+                it,
+                Intent.FLAG_GRANT_READ_URI_PERMISSION
+            )
+            try {
+                // ============ CRITICAL: Read as UTF-8 to preserve Cyrillic ============
+                val csvContent = contentResolver.openInputStream(it)?.bufferedReader(
+                    StandardCharsets.UTF_8).use { reader ->
+                    reader?.readText() ?: ""
+                }
+
+                if (csvContent.isNotEmpty()) {
+                    Log.d("MainActivity", "CSV loaded, size: ${csvContent.length}")
+                    viewModel.uploadCsv(csvContent)
+                } else {
+                    Log.w("MainActivity", "CSV file is empty")
+                }
+            } catch (e: Exception) {
+                Log.e("MainActivity", "Error reading CSV file", e)
             }
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        Log.d("MainActivity", "onCreate called")
+
         setContent {
             CSVFilterTheme {
                 Surface(
@@ -44,13 +66,22 @@ class MainActivity : ComponentActivity() {
                 ) {
                     UserListScreen(
                         viewModel = viewModel,
-                        onPickCsvFile = { csvFilePicker.launch("text/csv") }
+                        onPickCsvFile = { launchCsvFilePicker() }
                     )
                 }
             }
         }
     }
+
+    private fun launchCsvFilePicker() {
+        try {
+            csvFilePicker.launch(arrayOf("*/*"))
+        } catch (e: Exception) {
+            Log.e("MainActivity", "Error launching file picker", e)
+        }
+    }
 }
+
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
@@ -63,7 +94,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
-    CvsfilterApplicationTheme {
+    CSVFilterTheme {
         Greeting("Android")
     }
 }

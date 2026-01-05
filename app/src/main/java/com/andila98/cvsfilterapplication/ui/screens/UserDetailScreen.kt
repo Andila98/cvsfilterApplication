@@ -12,11 +12,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.andila98.csvfilterapplication.data.model.User
-import com.andila98.csvfilterapplication.utils.formatBirthDate
-import com.andila98.csvfilterapplication.utils.getInitials
-import com.andila98.csvfilterapplication.utils.getSexLabel
-import com.andila98.csvfilterapplication.utils.formatLastSeen
+import com.andila98.cvsfilterapplication.data.model.User
+import com.andila98.cvsfilterapplication.utils.formatBirthDate
+import com.andila98.cvsfilterapplication.utils.getInitials
+import com.andila98.cvsfilterapplication.utils.getSexLabel
+import com.andila98.cvsfilterapplication.utils.formatLastSeen
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

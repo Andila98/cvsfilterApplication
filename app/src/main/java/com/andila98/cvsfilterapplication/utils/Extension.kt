@@ -1,6 +1,6 @@
 package com.andila98.cvsfilterapplication.utils
 
-import com.andila98.csvfilterapplication.data.model.User
+import com.andila98.cvsfilterapplication.data.model.User
 import java.text.SimpleDateFormat
 import java.util.*
 

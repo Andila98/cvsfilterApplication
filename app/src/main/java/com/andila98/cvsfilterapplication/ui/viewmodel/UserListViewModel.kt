@@ -1,10 +1,11 @@
 package com.andila98.cvsfilterapplication.ui.viewmodel
 
-import androidx.lifecycle.viewModel
+import android.util.Log
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.andila98.cvsfilterapplication.data.model.User
 import com.andila98.cvsfilterapplication.data.repository.IUserRepository
-import com.andila98.cvsfilterapplication.utils.CvsParser
+import com.andila98.cvsfilterapplication.utils.CsvParser
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
@@ -79,6 +80,9 @@ class UserListViewModel(
         viewModelScope.launch {
             _uploadState.value = UploadState(isUploading = true)
             try {
+                Log.d("CSV", "CSV length = ${csvContent.length}")
+                Log.d("CSV", csvContent.take(500))
+
                 val users = CsvParser.parse(csvContent)
                 if (users.isEmpty()) {
                     _uploadState.value = UploadState(

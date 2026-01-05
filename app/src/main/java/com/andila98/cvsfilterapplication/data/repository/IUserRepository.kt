@@ -1,6 +1,6 @@
 package com.andila98.cvsfilterapplication.data.repository
 
-import com.andila98.csvfilterapplication.data.model.User
+import com.andila98.cvsfilterapplication.data.model.User
 import kotlinx.coroutines.flow.Flow
 
 interface IUserRepository {

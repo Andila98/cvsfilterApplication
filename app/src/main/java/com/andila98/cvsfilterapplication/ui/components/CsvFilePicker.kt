@@ -3,15 +3,22 @@ package com.andila98.cvsfilterapplication.ui.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.CloudUpload
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Error
-import androidx.compose.material3.*
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -48,10 +55,11 @@ fun CsvFilePickerComponent(
             shape = MaterialTheme.shapes.medium
         ) {
             Icon(
-                imageVector = Icons.Default.CloudUpload,
+                imageVector = Icons.Filled.CloudUpload,
                 contentDescription = null,
                 modifier = Modifier.size(24.dp)
             )
+
             Spacer(modifier = Modifier.width(12.dp))
             Text(
                 if (isLoading) "Processing..." else "Select CSV File",
@@ -109,7 +117,7 @@ private fun UploadStatusCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = if (isSuccess) Icons.Default.CheckCircle else Icons.Default.Error,
+                imageVector = if (isSuccess) Icons.Filled.CheckCircle else Icons.Filled.Error,
                 contentDescription = null,
                 tint = if (isSuccess) {
                     MaterialTheme.colorScheme.tertiary
@@ -142,7 +150,7 @@ private fun UploadStatusCard(
 
             IconButton(onClick = onDismiss, modifier = Modifier.size(24.dp)) {
                 Icon(
-                    imageVector = androidx.compose.material.icons.filled.Close,
+                    imageVector = Icons.Filled.Close,
                     contentDescription = "Dismiss",
                     modifier = Modifier.size(18.dp),
                     tint = if (isSuccess) {
@@ -155,3 +163,4 @@ private fun UploadStatusCard(
         }
     }
 }
+

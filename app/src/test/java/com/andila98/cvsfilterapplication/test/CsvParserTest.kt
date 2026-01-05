@@ -1,6 +1,7 @@
 package com.andila98.cvsfilterapplication.test
 
-import com.andila98.csvfilterapplication.data.model.User
+import com.andila98.cvsfilterapplication.data.model.User
+import com.andila98.cvsfilterapplication.utils.CsvParser
 import org.junit.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

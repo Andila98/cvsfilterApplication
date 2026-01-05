@@ -1,7 +1,10 @@
 package com.andila98.cvsfilterapplication.test
 
-import com.andila98.csvfilterapplication.data.model.User
-import com.andila98.csvfilterapplication.data.repository.IUserRepository
+import com.andila98.cvsfilterapplication.data.model.User
+import com.andila98.cvsfilterapplication.data.repository.IUserRepository
+import com.andila98.cvsfilterapplication.ui.viewmodel.UserListViewModel
+import com.andila98.cvsfilterapplication.ui.viewmodel.FilterState
+import com.andila98.cvsfilterapplication.ui.viewmodel.UploadState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flowOf

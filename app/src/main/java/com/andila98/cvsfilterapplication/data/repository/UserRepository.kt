@@ -34,14 +34,55 @@ class UserRepository(
     override fun getUserCount(): Flow<Int> = userDao.getUserCount()
 
     private fun UserEntity.toUser() = User(
-        id, firstName, lastName, lastSeen, sex, followersCount,
-        countryId, countryTitle, cityId, cityTitle, bdate, byear,
-        contacts, connections, canWritePrivateMessage, canPost
+        id = id,
+        firstName = firstName,
+        lastName = lastName,
+        lastSeen = lastSeen,
+        sex = sex,
+        followersCount = followersCount,
+        countryId = countryId,
+        countryTitle = countryTitle,
+        cityId = cityId,
+        cityTitle = cityTitle,
+        bdate = bdate,
+        byear = byear,
+        contacts = contacts,
+        connections = connections,
+        canWritePrivateMessage = canWritePrivateMessage,
+        canPost = canPost,
+        mobilePhone = mobilePhone,
+        homePhone = homePhone,
+        canAccessClosed = canAccessClosed,
+        isClosed = isClosed,
+        relation = relation,
+        interests = interests
     )
 
+
     private fun User.toEntity() = UserEntity(
-        id, firstName, lastName, lastSeen, sex, followersCount,
-        countryId, countryTitle, cityId, cityTitle, bdate, byear,
-        contacts, connections, canWritePrivateMessage, canPost
+        id = id,
+        firstName = firstName,
+        lastName = lastName,
+        lastSeen = lastSeen,
+        sex = sex,
+        followersCount = followersCount,
+        countryId = countryId,
+        countryTitle = countryTitle,
+        cityId = cityId,
+        cityTitle = cityTitle,
+        bdate = bdate,
+        byear = byear,
+        contacts = contacts,
+        connections = connections,
+        canWritePrivateMessage = canWritePrivateMessage,
+        canPost = canPost,
+        mobilePhone = mobilePhone,
+        homePhone = homePhone,
+        canAccessClosed = canAccessClosed,
+        isClosed = isClosed,
+        relation = relation,
+        interests = interests
     )
+
+
 }

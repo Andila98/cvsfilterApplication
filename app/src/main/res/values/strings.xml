@@ -1,3 +1,16 @@
 <resources>
     <string name="app_name">CvsfilterApplication</string>
+    <string name="csv_data_filter">CSV Data Filter</string>
+    <string name="import_csv_file">Import CSV File</string>
+    <string name="choose_csv_file">Choose CSV File</string>
+    <string name="uploading">Uploading...</string>
+    <string name="search_by_name_or_id">Search by name or ID</string>
+    <string name="min_followers">Min Followers</string>
+    <string name="max_followers">Max Followers</string>
+    <string name="min_year">Min Year</string>
+    <string name="max_year">Max Year</string>
+    <string name="filter_by_country">Filter by country</string>
+    <string name="clear_all_filters">Clear All Filters</string>
+    <string name="showing_users">Showing %d users</string>
+    <string name="filters">Filters</string>
 </resources>
